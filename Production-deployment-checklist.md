@@ -1,1 +1,14 @@
 # Production deployment checklist
+## Performance
+## Security
+## General
+1. Copy the `.env.example` file to a new `.env` file. Inside the `.env` file put your API key into the _replace_me_ slot like so
+```
+API_KEY=zaCELgL.0imfnc8mVLWwsAawjYr4Rx-Af50DDqtlx
+```
+2. _extra steps here_
+3. Run
+```
+sudo docker-compose up --build
+```
+to start the web server. Commands like `sudo docker-compose run web python manage.py makemigrations`, `sudo docker-compose run web python manage.py migrate`, `sudo docker-compose down`, etc. work the same way they would run locally.
