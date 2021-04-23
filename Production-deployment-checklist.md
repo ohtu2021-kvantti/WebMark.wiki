@@ -2,7 +2,7 @@
 ## Performance
 ## Security
 ## General
-1. Copy the `.env.example` file to a new `.env` file. Inside the `.env` file put your API key into the _replace_me_ slot like so
+1. Copy the [`.env.example`](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example) file to a new `.env` file. Inside the `.env` file put your API key into the _replace_me_ slot like so
 ```
 API_KEY=zaCELgL.0imfnc8mVLWwsAawjYr4Rx-Af50DDqtlx
 ```
