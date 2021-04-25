@@ -1,4 +1,6 @@
 # Production deployment checklist
+
+**NOTE**: Most of the things listed here are also covered in depth in Django documentation: https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 ## Performance
 ## Security
 ## General
