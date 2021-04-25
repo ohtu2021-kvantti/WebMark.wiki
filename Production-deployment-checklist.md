@@ -3,10 +3,16 @@
 Set DEBUG to False in settings.py or .env
 
 Use a real web server like Gunicorn
+
+Increase free disk space allocated to RabbitMQ from 50 Mb to 1Gb.
 ## Security
 SECRET_KEY in .env
 
+Change default RabbitMQ username and password
+
 Gunicorn wants to run behind HTTP proxy server (nginx recommended)
+
+Block /handleResult using nginx
 ## General
 1. Copy the [`.env.example`](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example) file to a new `.env` file. Inside the `.env` file put a long random string as a value for API_KEY (changing _replace_me_). Example:
 ```
