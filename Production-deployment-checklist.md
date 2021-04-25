@@ -13,7 +13,7 @@ sudo docker-compose up --build
 ```
 to start the web server. Commands like `sudo docker-compose run web python manage.py makemigrations`, `sudo docker-compose run web python manage.py migrate`, `sudo docker-compose down`, etc. work the same way they would run locally.
 
-## More information
+## Sources
 
 https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
