@@ -1,6 +1,4 @@
 # Production deployment checklist
-
-**NOTE**: Most of the things listed here are also covered in depth in Django documentation: https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 ## Performance
 ## Security
 ## General
@@ -14,3 +12,9 @@ API_KEY=zaCELgL.0imfnc8mVLWwsAawjYr4Rx-Af50DDqtlx
 sudo docker-compose up --build
 ```
 to start the web server. Commands like `sudo docker-compose run web python manage.py makemigrations`, `sudo docker-compose run web python manage.py migrate`, `sudo docker-compose down`, etc. work the same way they would run locally.
+
+## More information
+
+https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
+
+https://www.rabbitmq.com/production-checklist.html
