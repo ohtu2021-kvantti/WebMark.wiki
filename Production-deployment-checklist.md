@@ -1,9 +1,11 @@
 # Production deployment checklist
 ## Performance
 Set DEBUG to False in settings.py or .env
+
 Use a real web server like Gunicorn
 ## Security
 SECRET_KEY in .env
+
 Gunicorn wants to run behind HTTP proxy server (nginx recommended)
 ## General
 1. Copy the [`.env.example`](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example) file to a new `.env` file. Inside the `.env` file put a long random string as a value for API_KEY (changing _replace_me_). Example:
