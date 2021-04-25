@@ -1,6 +1,8 @@
 # Production deployment checklist
 ## Performance
+Set DEBUG to False in settings.py or .env
 ## Security
+
 ## General
 1. Copy the [`.env.example`](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example) file to a new `.env` file. Inside the `.env` file put your API key into the _replace_me_ slot like so
 ```
@@ -18,3 +20,5 @@ to start the web server. Commands like `sudo docker-compose run web python manag
 https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 https://www.rabbitmq.com/production-checklist.html
+
+https://gunicorn.org/#deployment
