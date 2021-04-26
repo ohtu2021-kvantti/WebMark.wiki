@@ -5,6 +5,12 @@ Set DEBUG to False in settings.py or .env
 Use a real web server like Gunicorn
 
 Increase free disk space allocated to RabbitMQ from 50 Mb to 1Gb.
+
+Django won't serve static files with DEBUG=False. These need to be collected with 
+```
+python manage.py collectstatic
+```
+and served using some other method.
 ## Security
 SECRET_KEY in .env
 
@@ -32,6 +38,8 @@ to start the web server. Commands like `sudo docker-compose run web python manag
 ## Sources
 
 https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
+
+https://docs.djangoproject.com/en/3.2/howto/static-files/deployment/
 
 https://www.rabbitmq.com/production-checklist.html
 
