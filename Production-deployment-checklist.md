@@ -28,8 +28,7 @@ Setting up HTTPS
 ```
 API_KEY=zaCELgL.0imfnc8mVLWwsAawjYr4Rx-Af50DDqtlx
 ```
-2. _extra steps here_
-3. Run
+2. Run
 ```
 sudo docker-compose up --build
 ```
