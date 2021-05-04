@@ -3,9 +3,9 @@
 There are a few things that need to be done to deploy the project to the real world.
 There is a "production-ready" docker-compose.yml available [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) that does a few things:
 * DEBUG has been set to False in settings.py.
-* A real web server (Gunicorn) is used instead of Django's development server
+* A real web server (Gunicorn) is used instead of Django's development server.
 * A reverse proxy (nginx) has been set up.
-* Static files are served by nginx for better performance. Static files are collected on start-up with `python manage.py collectstatic`.
+* Static files are served by nginx for better performance. Static files are collected on start-up with `python manage.py collectstatic` and shared with volumes.
 * Access to `/handleResult` has been blocked from the internet.
 * Default RabbitMQ username and password has been changed.
 * Free disk space allocated to RabbitMQ has been increased from 50 Mb to 1Gb. This has been recommended in RabbitMQ documentation [here](https://www.rabbitmq.com/production-checklist.html).
