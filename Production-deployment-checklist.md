@@ -1,38 +1,42 @@
-# Production deployment checklist
-## Performance
-Set DEBUG to False in settings.py or .env
+## Production deployment checklist
 
-Use a real web server like Gunicorn
+There are a few things that need to be done to deploy the project to the real world.
+There is a "production-ready" docker-compose.yml available [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) that does a few things:
+* DEBUG has been set to False in settings.py.
+* A real web server (Gunicorn) is used instead of Django's development server
+* A reverse proxy (nginx) has been set up.
+* Static files are served by nginx for better performance. Static files are collected on start-up with `python manage.py collectstatic`.
+* Access to `/handleResult` has been blocked from the internet.
+* Default RabbitMQ username and password has been changed.
+* Free disk space allocated to RabbitMQ has been increased from 50 Mb to 1Gb. This has been recommended in RabbitMQ documentation [here](https://www.rabbitmq.com/production-checklist.html).
 
-Increase free disk space allocated to RabbitMQ from 50 Mb to 1Gb.
+All the environment variables should be provided by a `.env` file. An example file can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example). All password-like fields in .env should be replaced with long random strings.
 
-Django won't serve static files with DEBUG=False. These need to be collected with 
+The production configuration can be started like this:
 ```
-python manage.py collectstatic
+sudo docker-compose -f docker-compose-prod up
 ```
-and served using some other method.
-## Security
-SECRET_KEY in .env
-
-Change default RabbitMQ username and password
-
-Gunicorn wants to run behind HTTP proxy server (nginx recommended)
-
-Block /handleResult using nginx
-
-Running benchmark in a separate Docker host
-
-Setting up HTTPS
-## General
-1. Copy the [`.env.example`](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example) file to a new `.env` file. Inside the `.env` file put a long random string as a value for API_KEY (changing _replace_me_). Example:
+Commands like 
 ```
-API_KEY=zaCELgL.0imfnc8mVLWwsAawjYr4Rx-Af50DDqtlx
+sudo docker-compose -f docker-compose-prod run web python manage.py makemigrations
 ```
-2. Run
+and 
 ```
-sudo docker-compose up --build
+sudo docker-compose -f docker-compose-prod run web python manage.py migrate
 ```
-to start the web server. Commands like `sudo docker-compose run web python manage.py makemigrations`, `sudo docker-compose run web python manage.py migrate`, `sudo docker-compose down`, etc. work the same way they would run locally.
+and
+```
+sudo docker-compose -f docker-compose-prod down
+```
+also work normally.
+
+Obviously all of this assumes that the production environment is similar to the staging server. That is, it is a server with Docker and Docker Compose installed. In that case, it should be easy enough to also set up [Watchtower](https://github.com/containrrr/watchtower) to pull new Docker images for updates. There are also "production-ready" Dockerfiles [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/Dockerfile-prod) and [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/BenchMark/Dockerfile-prod) for web server and benchmarking environment respectively. Those can be used to create containers that do not run as root.
+
+Of course, all of this is probably not directly usable but hopefully it's an useful starting point.
+
+Things that have not been done:
+* Setting up HTTPS (because that requires a domain).
+* Running benchmarks on a separate machine for better security.
 
 ## Sources
 
