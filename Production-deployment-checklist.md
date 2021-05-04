@@ -10,7 +10,7 @@ There is a "production-ready" docker-compose.yml available [here](https://github
 * Default RabbitMQ username and password has been changed.
 * Free disk space allocated to RabbitMQ has been increased from 50 Mb to 1Gb. This has been recommended in RabbitMQ documentation [here](https://www.rabbitmq.com/production-checklist.html).
 
-All the environment variables should be provided by a `.env` file. An example file can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example). All password-like fields in .env should be replaced with long random strings.
+All the environment variables should be provided by a `.env` file. An example file can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/.env.example). All password-like fields in `.env` should be replaced with long random strings.
 
 The production configuration can be started like this:
 ```
